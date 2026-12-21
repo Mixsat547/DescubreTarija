@@ -8,7 +8,8 @@ $menu = [
     "galeria.php" => ["▧", "Galería"],
     "experiencias.php" => ["✦", "Experiencias"],
     "reservas.php" => ["▣", "Reservas"],
-    "consultas.php" => ["✉", "Consultas"]
+    "consultas.php" => ["✉", "Consultas"],
+    "registros.php" => ["▣", "Registros del proyecto"]
 ];
 ?>
 

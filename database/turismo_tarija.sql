@@ -32,7 +32,7 @@ CREATE TABLE `atractivos` (
   `latitud` decimal(10,7) DEFAULT NULL,
   `longitud` decimal(10,7) DEFAULT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -56,6 +56,58 @@ CREATE TABLE `consultas` (
   `acepto` tinyint(1) NOT NULL DEFAULT 1,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `cotizaciones_visita`
+--
+
+DROP TABLE IF EXISTS `cotizaciones_visita`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `cotizaciones_visita` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(120) NOT NULL,
+  `correo` varchar(150) NOT NULL,
+  `fecha_visita` date NOT NULL,
+  `recorrido` varchar(60) NOT NULL,
+  `adultos` int(11) NOT NULL,
+  `ninos` int(11) NOT NULL,
+  `transporte` varchar(40) NOT NULL,
+  `guia` tinyint(1) NOT NULL,
+  `subtotal_adultos` decimal(10,2) NOT NULL,
+  `subtotal_ninos` decimal(10,2) NOT NULL,
+  `costo_transporte` decimal(10,2) NOT NULL,
+  `costo_guia` decimal(10,2) NOT NULL,
+  `descuento` decimal(10,2) NOT NULL,
+  `total` decimal(10,2) NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `evaluaciones_turisticas`
+--
+
+DROP TABLE IF EXISTS `evaluaciones_turisticas`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `evaluaciones_turisticas` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(120) NOT NULL,
+  `perfil` varchar(40) NOT NULL,
+  `conservacion` int(11) NOT NULL,
+  `atencion` int(11) NOT NULL,
+  `autenticidad` int(11) NOT NULL,
+  `gasto` decimal(10,2) NOT NULL,
+  `buenas_practicas` tinyint(1) NOT NULL,
+  `indice_experiencia` decimal(5,2) NOT NULL,
+  `categoria` varchar(40) NOT NULL,
+  `aporte_local` decimal(10,2) NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -92,6 +144,29 @@ CREATE TABLE `galeria` (
   `imagen` varchar(255) NOT NULL,
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Table structure for table `itinerarios_ruta`
+--
+
+DROP TABLE IF EXISTS `itinerarios_ruta`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!40101 SET character_set_client = utf8mb4 */;
+CREATE TABLE `itinerarios_ruta` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `nombre` varchar(120) NOT NULL,
+  `punto_partida` varchar(120) NOT NULL,
+  `circuito` varchar(40) NOT NULL,
+  `paradas` int(11) NOT NULL,
+  `movilidad` varchar(50) NOT NULL,
+  `distancia_total` decimal(10,2) NOT NULL,
+  `tiempo_total` int(11) NOT NULL,
+  `consumo` decimal(10,2) NOT NULL,
+  `costo_total` decimal(10,2) NOT NULL,
+  `created_at` timestamp NULL DEFAULT current_timestamp(),
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -163,7 +238,7 @@ CREATE TABLE `usuarios` (
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-21  2:41:52
+-- Dump completed on 2026-12-21  8:20:43
 /*M!999999\- enable the sandbox mode */ 
 -- MariaDB dump 10.19  Distrib 10.11.19-MariaDB, for Linux (x86_64)
 --
@@ -192,8 +267,21 @@ INSERT INTO `atractivos` VALUES
 (2,'Jardines y áreas de descanso','Bancas, árboles y palmeras para descansar en pleno centro de la ciudad.','img/palmeras.jpg','Plaza Luis de Fuentes y Vargas',-21.5339000,-64.7342500),
 (3,'Catedral de Tarija','A una cuadra de la plaza. Alberga los restos del fundador y vitrales con escenas de cosecha.','img/catedral.jpg','Alrededores de la plaza',-21.5330300,-64.7357000),
 (4,'Casa Dorada','Mansión de estilo ecléctico a pocos pasos, hoy espacio cultural y museo.','img/casa-dorada.jpg','Alrededores de la plaza',-21.5325300,-64.7339600),
-(5,'Patio del Cabildo','Instituciones departamentales y municipales rodean la plaza.','img/cabildo.jpg','Calle Sucre entre 15 de Abril y Virginio Lema',-21.5347100,-64.7343900);
+(5,'Patio del Cabildo','Instituciones departamentales y municipales rodean la plaza.','img/cabildo.jpg','Calle Sucre entre 15 de Abril y Virginio Lema',-21.5347100,-64.7343900),
+(11,'Universidad Upds','Lol','palmeras.jpg','Calle German buch',-21.5364391,-64.7413175);
 /*!40000 ALTER TABLE `atractivos` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping data for table `experiencias`
+--
+
+LOCK TABLES `experiencias` WRITE;
+/*!40000 ALTER TABLE `experiencias` DISABLE KEYS */;
+INSERT INTO `experiencias` VALUES
+(1,'Recorrido histórico','Descubre la historia de la Plaza Luis de Fuentes y Vargas, sus monumentos, jardines y edificios históricos.','Aproximadamente 1 hora',25.00,'img/portada.jpg',1,'2026-12-21 05:37:17'),
+(2,'Bus panorámico','Una experiencia panorámica para conocer la plaza y recorrer algunos de los lugares más representativos de sus alrededores.','Aproximadamente 2 horas',40.00,'img/plaza-noche.jpg',1,'2026-12-21 05:37:17');
+/*!40000 ALTER TABLE `experiencias` ENABLE KEYS */;
 UNLOCK TABLES;
 
 --
@@ -215,47 +303,8 @@ INSERT INTO `galeria` VALUES
 UNLOCK TABLES;
 
 --
--- Dumping data for table `experiencias`
---
-
-LOCK TABLES `experiencias` WRITE;
-/*!40000 ALTER TABLE `experiencias` DISABLE KEYS */;
-INSERT INTO `experiencias` VALUES
-(1,'Recorrido histórico','Descubre la historia de la Plaza Luis de Fuentes y Vargas, sus monumentos, jardines y edificios históricos.','Aproximadamente 1 hora',25.00,'img/portada.jpg',1,'2026-12-21 05:37:17'),
-(2,'Bus panorámico','Una experiencia panorámica para conocer la plaza y recorrer algunos de los lugares más representativos de sus alrededores.','Aproximadamente 2 horas',40.00,'img/plaza-noche.jpg',1,'2026-12-21 05:37:17');
-/*!40000 ALTER TABLE `experiencias` ENABLE KEYS */;
-UNLOCK TABLES;
-/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
-
-/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
-/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
-/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
-/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
-/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
-/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
-
--- Dump completed on 2026-12-21  2:41:52
-/*M!999999\- enable the sandbox mode */ 
--- MariaDB dump 10.19  Distrib 10.11.19-MariaDB, for Linux (x86_64)
---
--- Host: localhost    Database: turismo_tarija
--- ------------------------------------------------------
--- Server version	10.11.19-MariaDB
-
-/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
-/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
-/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
-/*!40101 SET NAMES utf8mb4 */;
-/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
-/*!40103 SET TIME_ZONE='+00:00' */;
-/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
-/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
-/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
-
---
 -- Dumping data for table `servicios`
 --
--- WHERE:  id = 3
 
 LOCK TABLES `servicios` WRITE;
 /*!40000 ALTER TABLE `servicios` DISABLE KEYS */;
@@ -272,4 +321,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-12-21  2:41:52
+-- Dump completed on 2026-12-21  8:20:43

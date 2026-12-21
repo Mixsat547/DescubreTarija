@@ -30,6 +30,7 @@ $paginaActual = basename($_SERVER['PHP_SELF']);
                 <li><a href="galeria.php" class="<?php echo $paginaActual == 'galeria.php' ? 'activo' : ''; ?>">Galería</a></li>
                 <li><a href="como-llegar.php" class="<?php echo $paginaActual == 'como-llegar.php' ? 'activo' : ''; ?>">Cómo llegar</a></li>
                 <li><a href="experiencias.php" class="<?php echo $paginaActual == 'experiencias.php' ? 'activo' : ''; ?>">Experiencias</a></li>
+                <li><a href="herramientas.php" class="<?php echo $paginaActual == 'herramientas.php' ? 'activo' : ''; ?>">Herramientas</a></li>
                 <li><a href="servicios.php" class="<?php echo $paginaActual == 'servicios.php' ? 'activo' : ''; ?>">Gastronomía</a></li>
                 <li><a href="contacto.php" class="<?php echo $paginaActual == 'contacto.php' ? 'activo' : ''; ?>">Contacto</a></li>
             </ul>

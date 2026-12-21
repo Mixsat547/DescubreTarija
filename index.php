@@ -135,7 +135,44 @@
         </div>
     </section>
 
-    <aside class="contenedor">
+
+    <section class="contenedor seccion">
+        <h2>Planifique su experiencia en Tarija</h2>
+        <p>
+            DescubreTarija también le ofrece herramientas para organizar
+            su visita y compartir su experiencia turística.
+        </p>
+
+        <div class="grid tarjetas">
+
+            <article class="tarjeta reveal">
+                <div>
+                    <h3>Cotice su visita</h3>
+                    <p>Calcule el costo de su paquete turístico.</p>
+                    <a href="cotizacion_visita.php">Comenzar &rarr;</a>
+                </div>
+            </article>
+
+            <article class="tarjeta reveal">
+                <div>
+                    <h3>Planifique su ruta</h3>
+                    <p>Conozca el tiempo, la distancia y el costo estimado.</p>
+                    <a href="itinerario_ruta.php">Comenzar &rarr;</a>
+                </div>
+            </article>
+
+            <article class="tarjeta reveal">
+                <div>
+                    <h3>Evalúe su experiencia</h3>
+                    <p>Comparta su opinión y ayude al turismo local.</p>
+                    <a href="evaluacion_turistica.php">Comenzar &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+
+    <aside class="contenedor>
         <div class="dato">
             <strong>¿Sabía que...?</strong>
             La ciudad de Tarija fue fundada el 4 de julio de 1574 y su plaza

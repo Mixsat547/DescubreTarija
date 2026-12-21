@@ -541,31 +541,7 @@ function limpiar($valor) {
 
 <script src="js/main.js"></script>
 
-<script>
-const experiencia = document.getElementById("experiencia");
-const pasajeros = document.getElementById("pasajeros");
-const total = document.getElementById("total");
 
-const preciosExperiencias = <?php echo json_encode($precios); ?>;
-
-function calcularTotal() {
-    if (!experiencia || !pasajeros || !total) {
-        return;
-    }
-
-    const id = experiencia.value;
-    const precio = preciosExperiencias[id] || 0;
-    const cantidad = parseInt(pasajeros.value) || 0;
-
-    total.textContent = "Bs. " + (precio * cantidad).toFixed(2);
-}
-
-if (experiencia && pasajeros) {
-    experiencia.addEventListener("change", calcularTotal);
-    pasajeros.addEventListener("input", calcularTotal);
-    calcularTotal();
-}
-</script>
 
 </body>
 </html>

@@ -1,7 +1,7 @@
 <?php
 $servidor = "localhost";
-$usuario = "root";
-$password = "";
+$usuario = "turismo_app";
+$password = "TarijaWeb2026#";
 $basedatos = "turismo_tarija";
 
 $conexion = mysqli_connect($servidor, $usuario, $password, $basedatos);
