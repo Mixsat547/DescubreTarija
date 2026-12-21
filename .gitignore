@@ -17,3 +17,5 @@ Thumbs.db
 .idea/
 
 # Permitir la base de datos del proyecto
+!database/
+!database/*.sql
