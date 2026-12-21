@@ -1,0 +1,5 @@
+RewriteEngine On
+
+RewriteRule ^gastronomia-servicios\.html$ /prueba01/turismo_final/servicios.php [R=302,L]
+RewriteRule ^galeria\.html$ /prueba01/turismo_final/galeria.php [R=302,L]
+DirectoryIndex index.php index.html

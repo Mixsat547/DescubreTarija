@@ -1,0 +1,12 @@
+Pon aqui tus 8 fotos con estos nombres EXACTOS (todo en minusculas y con .jpg):
+
+portada.jpg      -> vista general de la plaza (inicio y galeria)
+fundador.jpg     -> monumento a Luis de Fuentes y Vargas
+catedral.jpg     -> Catedral de Tarija
+casa-dorada.jpg  -> Casa Dorada
+cabildo.jpg      -> edificios alrededor de la plaza
+plaza-noche.jpg  -> la plaza de noche
+fiesta.jpg       -> fiestas / actos civicos
+palmeras.jpg     -> jardines y palmeras
+
+La carpeta referencia-svg tiene los dibujos antiguos, solo para que veas que va en cada lugar. Puedes borrarla.

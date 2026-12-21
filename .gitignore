@@ -1,0 +1,17 @@
+# Copias de seguridad
+*respaldo*
+respaldo_*/
+
+# Archivos privados
+.env
+.env.*
+*.log
+
+# Bases de datos
+*.sql
+
+# Archivos temporales
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
