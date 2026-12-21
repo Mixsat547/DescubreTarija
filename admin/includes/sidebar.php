@@ -2,7 +2,7 @@
 $paginaActual = basename($_SERVER["PHP_SELF"]);
 
 $menu = [
-    "panel.php" => ["▦", "Dashboard"],
+    "inicio.php" => ["▦", "Dashboard"],
     "atractivos.php" => ["◆", "Atractivos turísticos"],
     "servicios.php" => ["▤", "Servicios"],
     "galeria.php" => ["▧", "Galería"],
@@ -27,6 +27,7 @@ $menu = [
     <nav class="admin-menu">
         <?php foreach ($menu as $archivo => $datos) { ?>
             <a href="<?php echo $archivo; ?>"
+               target="contenidoAdmin"
                class="<?php echo $paginaActual == $archivo ? 'activo' : ''; ?>">
                 <span><?php echo $datos[0]; ?></span>
                 <?php echo $datos[1]; ?>
@@ -35,7 +36,7 @@ $menu = [
     </nav>
 
     <div class="admin-sidebar-footer">
-        <a href="../index.php">↗ Ver sitio web</a>
-        <a href="cerrar_sesion.php">⇥ Cerrar sesión</a>
+        <a href="../index.php" target="_blank">↗ Ver sitio web</a>
+        <a href="cerrar_sesion.php" target="_top">⇥ Cerrar sesión</a>
     </div>
 </aside>
