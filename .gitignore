@@ -15,3 +15,5 @@ respaldo_*/
 Thumbs.db
 .vscode/
 .idea/
+
+# Permitir la base de datos del proyecto
